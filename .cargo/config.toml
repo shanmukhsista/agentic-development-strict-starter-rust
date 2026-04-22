@@ -1,4 +1,5 @@
 [alias]
-ck  = "check --workspace --all-targets --all-features --locked"
-xt  = "xtask"
-ci  = "xtask ci"
+ck    = "check --workspace --all-targets --all-features --locked"
+xtask = "run --package xtask --"
+xt    = "run --package xtask --"
+ci    = "run --package xtask -- ci"

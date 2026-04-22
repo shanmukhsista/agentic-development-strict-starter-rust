@@ -311,11 +311,14 @@ git commit -m "build: scaffold empty member crates and xtask"
 
 - [ ] **Step 1: Create `.cargo/config.toml`. We'll add `rustflags` in Task 5; this first cut is just the aliases.**
 
+`cargo xtask` is not a built-in command — the alias must dispatch to the `xtask` crate via `cargo run --package xtask --`. The `--` separates cargo's own args from args forwarded to xtask.
+
 ```toml
 [alias]
-ck  = "check --workspace --all-targets --all-features --locked"
-xt  = "xtask"
-ci  = "xtask ci"
+ck    = "check --workspace --all-targets --all-features --locked"
+xtask = "run --package xtask --"
+xt    = "run --package xtask --"
+ci    = "run --package xtask -- ci"
 ```
 
 - [ ] **Step 2: Confirm the alias resolves.**
@@ -444,9 +447,10 @@ git commit -m "build: enable workspace lints (clippy pedantic + nursery + cargo,
 rustflags = ["-D", "warnings"]
 
 [alias]
-ck  = "check --workspace --all-targets --all-features --locked"
-xt  = "xtask"
-ci  = "xtask ci"
+ck    = "check --workspace --all-targets --all-features --locked"
+xtask = "run --package xtask --"
+xt    = "run --package xtask --"
+ci    = "run --package xtask -- ci"
 ```
 
 - [ ] **Step 2: Verify a fresh build is still clean.**
