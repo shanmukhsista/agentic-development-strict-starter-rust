@@ -24,3 +24,52 @@ owo-colors = "4"
 # xtask-only
 xshell     = "0.2"
 anyhow     = "1"
+
+[workspace.lints.rust]
+unsafe_code                   = "forbid"
+missing_docs                  = "warn"
+missing_debug_implementations = "warn"
+missing_copy_implementations  = "warn"
+unreachable_pub               = "warn"
+unused_must_use               = "deny"
+non_ascii_idents              = "deny"
+trivial_casts                 = "warn"
+trivial_numeric_casts         = "warn"
+unused_import_braces          = "warn"
+unused_lifetimes              = "warn"
+unused_qualifications         = "warn"
+rust_2018_idioms              = { level = "deny", priority = -1 }
+rust_2024_compatibility       = { level = "warn", priority = -1 }
+future_incompatible           = { level = "deny", priority = -1 }
+let_underscore                = { level = "deny", priority = -1 }
+nonstandard_style             = { level = "deny", priority = -1 }
+
+[workspace.lints.clippy]
+all      = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery  = { level = "deny", priority = -1 }
+cargo    = { level = "deny", priority = -1 }
+unwrap_used         = "deny"
+expect_used         = "deny"
+panic               = "deny"
+todo                = "deny"
+unimplemented       = "deny"
+dbg_macro           = "deny"
+print_stdout        = "deny"
+print_stderr        = "deny"
+mem_forget          = "deny"
+unreachable         = "deny"
+float_cmp           = "deny"
+indexing_slicing    = "deny"
+string_slice        = "deny"
+lossy_float_literal = "deny"
+integer_division    = "warn"
+module_name_repetitions = "allow"
+missing_errors_doc      = "warn"
+missing_panics_doc      = "warn"
+
+[workspace.lints.rustdoc]
+all                      = { level = "deny", priority = -1 }
+missing_crate_level_docs = "warn"
+broken_intra_doc_links   = "deny"
+private_intra_doc_links  = "deny"

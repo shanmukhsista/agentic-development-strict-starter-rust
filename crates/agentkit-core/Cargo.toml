@@ -7,9 +7,15 @@ license.workspace      = true
 authors.workspace      = true
 repository.workspace   = true
 description = "Pure domain logic for agentkit. No IO, no async."
+readme = "README.md"
+keywords = ["agent", "ai", "domain"]
+categories = ["development-tools"]
 
 [dependencies]
 thiserror = { workspace = true }
 
 [dev-dependencies]
 proptest = { workspace = true }
+
+[lints]
+workspace = true

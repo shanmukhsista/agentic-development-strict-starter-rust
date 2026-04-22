@@ -7,6 +7,9 @@ license.workspace      = true
 authors.workspace      = true
 repository.workspace   = true
 description = "agentkit command-line interface."
+readme = "README.md"
+keywords = ["agent", "cli", "ai"]
+categories = ["command-line-utilities"]
 
 [[bin]]
 name = "agentkit"
@@ -21,3 +24,6 @@ owo-colors     = { workspace = true }
 
 [dev-dependencies]
 insta = { workspace = true }
+
+[lints]
+workspace = true
