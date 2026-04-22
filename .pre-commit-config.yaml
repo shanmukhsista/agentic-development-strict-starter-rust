@@ -1,0 +1,34 @@
+default_language_version:
+    python: python3
+
+repos:
+  - repo: local
+    hooks:
+      - id: cargo-fmt-check
+        name: cargo fmt --check
+        entry: cargo fmt --all -- --check
+        language: system
+        pass_filenames: false
+        types: [rust]
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+        language: system
+        pass_filenames: false
+        types: [rust]
+      - id: cargo-nextest
+        name: cargo nextest
+        entry: cargo nextest run --workspace --all-features --locked --no-fail-fast
+        language: system
+        pass_filenames: false
+        types: [rust]
+      - id: typos
+        name: typos
+        entry: typos
+        language: system
+      - id: committed
+        name: committed (commit message)
+        entry: committed --commit-file
+        language: system
+        stages: [commit-msg]
+        pass_filenames: true
