@@ -3,10 +3,20 @@
 #![forbid(unsafe_code)]
 #![deny(clippy::unwrap_used, clippy::expect_used)]
 #![warn(missing_docs)]
+// Reason: binary crate — all items are internal; `pub` is used so that
+// `redundant_pub_crate` does not conflict with `unreachable_pub` inside
+// private modules. Neither lint applies meaningfully in a bin-only crate.
+#![allow(unreachable_pub)]
 
-// Reason: `main` cannot be declared `const fn` (language restriction); the stub
-// body triggers clippy::missing_const_for_fn from the nursery group.
-#[allow(clippy::missing_const_for_fn)]
-fn main() {
-    // Real wiring lands in Task 10.
+mod cli;
+mod commands;
+mod error;
+mod output;
+
+use clap::Parser;
+
+use crate::{cli::Cli, error::Exit};
+
+fn main() -> Exit {
+    Exit(Cli::parse().run())
 }
