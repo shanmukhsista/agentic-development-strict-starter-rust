@@ -1,0 +1,12 @@
+[package]
+name = "agentkit-utils"
+version = "0.0.1"
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+authors.workspace      = true
+repository.workspace   = true
+description = "Shared helpers for the agentkit workspace."
+
+[dependencies]
+thiserror = { workspace = true }

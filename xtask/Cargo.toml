@@ -1,0 +1,17 @@
+[package]
+name = "xtask"
+version = "0.0.1"
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish = false
+description = "Internal developer task runner for agentkit."
+
+[[bin]]
+name = "xtask"
+path = "src/main.rs"
+
+[dependencies]
+clap    = { workspace = true }
+xshell  = { workspace = true }
+anyhow  = { workspace = true }

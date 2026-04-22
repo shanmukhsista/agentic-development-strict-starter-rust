@@ -1,0 +1,15 @@
+[package]
+name = "agentkit-core"
+version = "0.0.1"
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+authors.workspace      = true
+repository.workspace   = true
+description = "Pure domain logic for agentkit. No IO, no async."
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

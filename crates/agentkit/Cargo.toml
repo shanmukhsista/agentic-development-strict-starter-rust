@@ -1,0 +1,23 @@
+[package]
+name = "agentkit"
+version = "0.0.1"
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+authors.workspace      = true
+repository.workspace   = true
+description = "agentkit command-line interface."
+
+[[bin]]
+name = "agentkit"
+path = "src/main.rs"
+
+[dependencies]
+agentkit-core  = { path = "../agentkit-core" }
+agentkit-utils = { path = "../agentkit-utils" }
+clap           = { workspace = true }
+thiserror      = { workspace = true }
+owo-colors     = { workspace = true }
+
+[dev-dependencies]
+insta = { workspace = true }
