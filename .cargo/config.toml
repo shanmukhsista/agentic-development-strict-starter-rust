@@ -1,0 +1,4 @@
+[alias]
+ck  = "check --workspace --all-targets --all-features --locked"
+xt  = "xtask"
+ci  = "xtask ci"
