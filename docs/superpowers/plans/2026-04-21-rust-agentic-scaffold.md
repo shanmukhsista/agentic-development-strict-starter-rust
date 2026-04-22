@@ -394,6 +394,8 @@ integer_division    = "warn"
 module_name_repetitions = "allow"
 missing_errors_doc      = "warn"
 missing_panics_doc      = "warn"
+# Scaffold crates aren't published yet; re-enable before first crates.io release.
+cargo_common_metadata   = "allow"
 
 [workspace.lints.rustdoc]
 all                      = { level = "deny", priority = -1 }
