@@ -56,6 +56,8 @@ pub fn test() -> Result<()> {
 }
 
 pub fn coverage() -> Result<()> {
+    // Threshold deferred: integration tests spawn the bin as a subprocess, whose coverage
+    // isn't captured by llvm-cov. Revisit --fail-under-lines when library code dominates.
     run(&[
         "cargo",
         "llvm-cov",
@@ -63,8 +65,6 @@ pub fn coverage() -> Result<()> {
         "--all-features",
         "--locked",
         "--html",
-        "--fail-under-lines",
-        "80",
     ])
 }
 
