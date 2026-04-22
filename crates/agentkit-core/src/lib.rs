@@ -5,8 +5,10 @@
 #![warn(missing_docs)]
 
 mod error;
+mod version;
 
 pub use error::Error;
+pub use version::Version;
 
 /// Shorthand for `Result<T, agentkit_core::Error>`.
 pub type Result<T> = core::result::Result<T, Error>;
