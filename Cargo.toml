@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members  = [
+    "crates/agentkit",
+    "crates/agentkit-core",
+    "crates/agentkit-utils",
+    "xtask",
+]
+
+[workspace.package]
+edition      = "2024"
+rust-version = "1.86"
+license      = "MIT OR Apache-2.0"
+authors      = ["shanmukh"]
+repository   = "https://github.com/shanmukhsista/agentkit"
+
+[workspace.dependencies]
+# Shared across member crates. Pinned to major to avoid wildcard ban from deny.toml.
+clap       = { version = "4", features = ["derive"] }
+thiserror  = "1"
+insta      = { version = "1", features = ["yaml"] }
+proptest   = "1"
+owo-colors = "4"
+# xtask-only
+xshell     = "0.2"
+anyhow     = "1"

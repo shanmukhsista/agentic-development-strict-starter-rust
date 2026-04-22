@@ -1,0 +1,14 @@
+# Build output
+/target
+**/target
+
+# Coverage
+/lcov.info
+/coverage
+
+# Local settings
+/.claude/settings.local.json
+
+# Editor
+/.idea
+/.vscode
