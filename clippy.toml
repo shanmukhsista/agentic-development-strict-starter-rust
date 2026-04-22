@@ -1,0 +1,9 @@
+cognitive-complexity-threshold = 15
+too-many-arguments-threshold   = 5
+type-complexity-threshold      = 200
+avoid-breaking-exported-api    = false
+
+disallowed-methods = [
+    { path = "std::env::set_var",    reason = "tests must use a scoped env guard" },
+    { path = "std::env::remove_var", reason = "tests must use a scoped env guard" },
+]
