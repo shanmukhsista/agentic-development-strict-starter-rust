@@ -14,7 +14,6 @@ fn help_is_stable() {
         .output()
         .expect("spawn agentkit --help in test");
     assert!(output.status.success());
-    let stdout = String::from_utf8(output.stdout)
-        .expect("agentkit --help produced UTF-8 stdout");
+    let stdout = String::from_utf8(output.stdout).expect("agentkit --help produced UTF-8 stdout");
     insta::assert_snapshot!("help_is_stable", stdout);
 }

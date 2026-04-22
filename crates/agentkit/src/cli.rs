@@ -33,10 +33,7 @@ impl Cli {
     pub fn run(self) -> Result<(), crate::error::CliError> {
         match self.command {
             Commands::Version => {
-                crate::output::line(&format!(
-                    "agentkit {}",
-                    env!("CARGO_PKG_VERSION"),
-                ));
+                crate::output::line(&format!("agentkit {}", env!("CARGO_PKG_VERSION"),));
                 Ok(())
             }
         }

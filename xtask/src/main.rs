@@ -39,14 +39,14 @@ enum Task {
 
 fn main() -> Result<()> {
     match Xtask::parse().task {
-        Task::Check        => commands::check(),
-        Task::Fmt          => commands::fmt(),
-        Task::Test         => commands::test(),
-        Task::Coverage     => commands::coverage(),
-        Task::Audit        => commands::audit(),
-        Task::Mutants      => commands::mutants(),
-        Task::Docs         => commands::docs(),
+        Task::Check => commands::check(),
+        Task::Fmt => commands::fmt(),
+        Task::Test => commands::test(),
+        Task::Coverage => commands::coverage(),
+        Task::Audit => commands::audit(),
+        Task::Mutants => commands::mutants(),
+        Task::Docs => commands::docs(),
         Task::InstallHooks => commands::install_hooks(),
-        Task::Ci           => commands::ci(),
+        Task::Ci => commands::ci(),
     }
 }
