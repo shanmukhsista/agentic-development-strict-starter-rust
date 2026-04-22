@@ -13,8 +13,8 @@ name = "agentkit"
 path = "src/main.rs"
 
 [dependencies]
-agentkit-core  = { path = "../agentkit-core" }
-agentkit-utils = { path = "../agentkit-utils" }
+agentkit-core  = { path = "../agentkit-core", version = "0.0.1" }
+agentkit-utils = { path = "../agentkit-utils", version = "0.0.1" }
 clap           = { workspace = true }
 thiserror      = { workspace = true }
 owo-colors     = { workspace = true }
