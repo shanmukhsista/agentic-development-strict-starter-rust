@@ -7,9 +7,6 @@ license.workspace      = true
 authors.workspace      = true
 repository.workspace   = true
 description = "Shared helpers for the agentkit workspace."
-readme = "README.md"
-keywords = ["agent", "ai", "utilities"]
-categories = ["development-tools"]
 
 [dependencies]
 thiserror = { workspace = true }
