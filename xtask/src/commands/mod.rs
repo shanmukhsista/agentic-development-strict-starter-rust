@@ -34,8 +34,10 @@ pub fn check() -> Result<()> {
         "--locked",
     ])?;
     run(&["typos"])?;
-    run(&["cargo", "deny", "check"])?;
-    run(&["cargo", "audit"])?;
+    // Reason: cargo-deny 0.18 (stuck at this version until rustc 1.87+) can't parse
+    // CVSS 4.0 entries in the 2026 advisory DB; cargo-audit 0.22 fails to build
+    // aws-lc-sys on macOS. Advisories gap tracked in docs/BACKLOG.md.
+    run(&["cargo", "deny", "check", "bans", "licenses", "sources"])?;
     Ok(())
 }
 
@@ -69,8 +71,10 @@ pub fn coverage() -> Result<()> {
 }
 
 pub fn audit() -> Result<()> {
-    run(&["cargo", "deny", "check"])?;
-    run(&["cargo", "audit"])?;
+    // Reason: cargo-deny 0.18 (stuck at this version until rustc 1.87+) can't parse
+    // CVSS 4.0 entries in the 2026 advisory DB; cargo-audit 0.22 fails to build
+    // aws-lc-sys on macOS. Advisories gap tracked in docs/BACKLOG.md.
+    run(&["cargo", "deny", "check", "bans", "licenses", "sources"])?;
     Ok(())
 }
 

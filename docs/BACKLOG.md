@@ -25,3 +25,13 @@ Each entry:
 - **2026-04-21:** Bump pinned toolchain past 1.86.0 when upstream tooling
   (cargo-llvm-cov 0.8+ requires rustc 1.87) forces it; local install currently
   pinned to cargo-llvm-cov 0.6.21.
+- **2026-04-21:** Restore full advisory scanning. Two blockers both on the
+  pinned rustc 1.86.0:
+    - `cargo deny check advisories` (via cargo-deny 0.18) panics on CVSS 4.0
+      entries added to the 2026-01-14 advisory-DB refresh; cargo-deny 0.19+
+      fixes this but needs rustc 1.87+.
+    - `cargo audit` (0.22.1) fails to build `aws-lc-sys` on this macOS/Xcode
+      combination. Older versions may avoid aws-lc-sys but haven't been tested.
+  Until resolved, `cargo xtask audit` + `check` run only
+  `cargo deny check bans licenses sources`. No advisory scanner is active.
+  Revisit as soon as we bump the toolchain.
