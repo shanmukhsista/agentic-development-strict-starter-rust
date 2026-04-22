@@ -1,0 +1,16 @@
+[default]
+# Default dictionary is fine; extend per-project here.
+
+[default.extend-words]
+# Project-specific spellings.
+agentkit = "agentkit"
+
+[files]
+extend-exclude = [
+    "target/",
+    "Cargo.lock",
+    "**/*.snap",
+    "proptest_regressions/",
+    # Planning docs intentionally contain typo examples used by negative-tests.
+    "docs/superpowers/plans/",
+]
