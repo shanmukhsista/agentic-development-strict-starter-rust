@@ -37,3 +37,14 @@ cargo xtask install-hooks
 Agents working in this repo read `CLAUDE.md` (loaded every session) and
 topic rules under `.claude/rules/`. Human contributors should read those
 files too — they document non-negotiable conventions.
+
+## Insta snapshots
+
+When a snapshot test fails, review diffs:
+
+```bash
+cargo insta review
+```
+
+Never run `cargo insta accept` without inspecting the diff — the scope rule
+requires that snapshot changes are explained in the commit body.
