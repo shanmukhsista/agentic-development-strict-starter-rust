@@ -12,7 +12,7 @@ edition      = "2024"
 rust-version = "1.86"
 license      = "MIT OR Apache-2.0"
 authors      = ["shanmukh"]
-repository   = "https://github.com/shanmukhsista/agentkit"
+repository   = "https://github.com/shanmukhsista/agentic-development-strict-starter-rust"
 
 [workspace.dependencies]
 # Shared across member crates. Pinned to major to avoid wildcard ban from deny.toml.
