@@ -1,6 +1,13 @@
-style          = "conventional"
-subject_length = 72
-line_length    = 100
-merge_commit   = false
-no_fixup       = true
-no_wip         = true
+style               = "conventional"
+subject_length      = 72
+line_length         = 100
+merge_commit        = false
+no_fixup            = true
+no_wip              = true
+# All in-tree commits use lowercase subjects; keep the option open.
+subject_capitalized = false
+# Match the allowed-types list in .claude/rules/20-commits.md (includes build, ci, revert).
+allowed_types = [
+    "feat", "fix", "refactor", "docs", "test",
+    "build", "ci", "chore", "perf", "revert",
+]

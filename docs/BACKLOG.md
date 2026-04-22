@@ -35,3 +35,12 @@ Each entry:
   Until resolved, `cargo xtask audit` + `check` run only
   `cargo deny check bans licenses sources`. No advisory scanner is active.
   Revisit as soon as we bump the toolchain.
+- **2026-04-21:** Baked-in infra decisions deferred until feature work asks:
+  async runtime (`tokio`), HTTP client (`reqwest` + `rustls`), logging
+  (`tracing`), persistence / DB. Each requires a design note in
+  `docs/superpowers/specs/` before addition.
+- **2026-04-21:** `deny.toml` license allowlist emits `license-not-encountered`
+  warnings (harmless) because the scaffold graph is minimal; the allowed set
+  is pre-approved for future deps. Trim or leave be when feature crates land.
+- **2026-04-21:** `cargo xtask mutants` depends on `cargo-mutants`; not yet
+  verified locally. First real mutation run happens when `-core` grows logic.
